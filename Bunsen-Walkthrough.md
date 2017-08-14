@@ -24,6 +24,8 @@ To delete a dat, press the hamburger menu and select Delete Installed Applicatio
 
 ![bunsen-delete](https://user-images.githubusercontent.com/861535/29269209-97a57f52-80f0-11e7-9c71-bbf78c0f1c6e.png)
 
+The app will share your dat in the background.
+
 
 
 
