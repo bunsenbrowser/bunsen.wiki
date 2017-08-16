@@ -1,3 +1,3 @@
 Welcome to the Bunsen wiki!
 
-[Bunsen Walkthrough](Walkthrough)
+[Bunsen Walkthrough](Bunsen-Walkthrough)
