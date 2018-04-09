@@ -25,4 +25,5 @@ GPU | Adreno 306
 Inexpensive $90 tablet
 Android 7.1.1
 1.3 GHz quad-core Allwinner processor with Mali-400 GPU, 1GB of RAM, 8GB of storage. 
+
 SoC Quad Core Allwinner A64 con procesadores ARM Cortex-A53 capaces de llegar a los 2Ghz y con una GPU MALI-400mp2. La memoria RAM es de 1GB, cuenta con 8GB de memoria de almacenamiento, teóricamente GPS, batería de 2650 mAh, wifi b/g/n y Bluetooth 4.0. La pantalla es una 7″ IPS con una resolución de  1920 x 1200 píxeles, 
