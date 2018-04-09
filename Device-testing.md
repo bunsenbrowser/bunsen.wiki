@@ -1,3 +1,5 @@
+# Tested and working
+
 ## Pixel 2
 
 Tested on branch nodejs-mobile-cordova-refactor
@@ -8,7 +10,7 @@ Chipset	Qualcomm MSM8998 Snapdragon 835
 CPU	Octa-core (4x2.35 GHz Kryo & 4x1.9 GHz Kryo)
 GPU	Adreno 540
 
-## Lenovo TB-8504F
+## Lenovo TB-8504F (Lenovo Tab 4 8)
 
 April 9, 2018
 
@@ -19,4 +21,8 @@ Chipset | Qualcomm MSM8917 Snapdragon 425
 CPU | Quad-core 1.4 GHz Cortex-A53
 GPU | Adreno 306
 ```
-
+## Beneve M7138
+Inexpensive $90 tablet
+Android 7.1.1
+1.3 GHz quad-core Allwinner processor with Mali-400 GPU, 1GB of RAM, 8GB of storage. 
+SoC Quad Core Allwinner A64 con procesadores ARM Cortex-A53 capaces de llegar a los 2Ghz y con una GPU MALI-400mp2. La memoria RAM es de 1GB, cuenta con 8GB de memoria de almacenamiento, teóricamente GPS, batería de 2650 mAh, wifi b/g/n y Bluetooth 4.0. La pantalla es una 7″ IPS con una resolución de  1920 x 1200 píxeles, 
