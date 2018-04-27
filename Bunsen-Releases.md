@@ -1,0 +1,5 @@
+# 04-25-2018
+beta 3: Uses updated dat-archive, which enables Bunsen to store dats as subdomains, enabling cookies tied to dats and better security for Bunsen. Resolves issue https://github.com/bunsenbrowser/bunsen/issues/30
+
+# 04-16-2018
+beta 2 release, which offers compatibility with more Android devices and the beginnings of a listing of the number of peers that have connected to the dats you are sharing.
