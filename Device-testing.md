@@ -38,3 +38,16 @@ Chipset | Qualcomm MSM8937 Snapdragon 430
 CPU | Octa-core 1.4 GHz Cortex-A53
 GPU | Adreno 505
 ```
+
+## Huawei P9 lite
+April 2018
+
+Did not find any unknown bugs
+Specs:
+
+```
+OS | Android 7.0 (Nougat)
+Chipset | HiSilicon Kirin 650
+CPU | Octa-core (4x2.0 GHz Cortex-A53 & 4x1.7 GHz Cortex-A53)
+GPU | Mali-T830MP2
+```
