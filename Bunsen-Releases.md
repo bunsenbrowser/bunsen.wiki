@@ -1,3 +1,6 @@
+# 07-25-2018
+beta 4: [Simpler codebase](https://github.com/bunsenbrowser/bunsen/releases/tag/0.9.0)
+
 # 04-25-2018
 beta 3: Uses updated dat-archive, which enables Bunsen to store dats as subdomains, enabling cookies tied to dats and better security for Bunsen. Resolves issue https://github.com/bunsenbrowser/bunsen/issues/30
 
