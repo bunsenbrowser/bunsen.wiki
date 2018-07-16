@@ -51,3 +51,14 @@ Chipset | HiSilicon Kirin 650
 CPU | Octa-core (4x2.0 GHz Cortex-A53 & 4x1.7 GHz Cortex-A53)
 GPU | Mali-T830MP2
 ```
+## Motorola Moto X Play
+July 2018
+Tested this release https://github.com/bunsenbrowser/bunsen/releases/tag/0.9.0   
+Did not find any unknown bugs.
+Specs:
+```
+OS | Android 7.1.1 
+Chipset | Qualcomm Snapdragon 615
+CPU | Octa-core @ 1.7GHz
+GPU | Adreno 405 GPU @ 550MHz
+```
