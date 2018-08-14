@@ -1,3 +1,6 @@
+# 08-14-2018
+1.1.1: [Version jump and PeerList](https://github.com/bunsenbrowser/bunsen/releases/tag/1.1.1)
+
 # 07-25-2018
 beta 4: [Simpler codebase](https://github.com/bunsenbrowser/bunsen/releases/tag/0.9.0)
 
