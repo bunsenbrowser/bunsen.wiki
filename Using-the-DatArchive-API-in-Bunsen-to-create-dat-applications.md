@@ -70,7 +70,7 @@ app.post('/readFile', async function (request, response) {
 });
 ```
 
-To create data in DatArchive, you must have permissions. Normally DatArchive saves secret_keys at ~/.dat; however, this is not possible in Android; therefore, you must save them in a writable space on the Android filesystem. Currently, these keys are being stored in nodejs-project/secret_keys; ideally we can save them in the Android Keystore system using something like[cordova-plugin-secure-key-store](https://www.npmjs.com/package/cordova-plugin-secure-key-store).
+To create data in DatArchive, you must have permissions. Normally DatArchive saves secret_keys at ~/.dat; however, this is not possible in Android; therefore, you must save them in a writable space on the Android filesystem. Currently, these keys are being stored in nodejs-project/secret_keys; ideally we can save them in the Android Keystore system using something like [cordova-plugin-secure-key-store](https://www.npmjs.com/package/cordova-plugin-secure-key-store).
 
 Note in the following code how a storage instance is created `var store = storage(localPath, {secretDir: secretKeysRoot});` with the secretDir key:
 
