@@ -1,3 +1,6 @@
+# 11-23-2018
+With version 1.1.3, we'll be using the [Releases](https://github.com/bunsenbrowser/bunsen/releases) page instead of this one to list releases. 
+
 # 08-14-2018
 1.1.1: [Version jump and PeerList](https://github.com/bunsenbrowser/bunsen/releases/tag/1.1.1)
 
