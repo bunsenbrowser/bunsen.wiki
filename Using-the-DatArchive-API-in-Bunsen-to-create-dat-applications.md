@@ -48,7 +48,7 @@ async function readFile() {
 ```
 ## Implementing DatArchive API calls in node
 
-I had to make some modifications to node-dat-archive to enable the use an instance of dat-storage configured to point to the special_keys directory. I'll fork it soon; in the . meanwhile, here is the change in node-dat-archive/index.js:
+I had to make a small modification to node-dat-archive to enable the use an instance of dat-storage configured to point to the secret_keys directory. I forked it [here](https://github.com/bunsenbrowser/node-dat-archive); here is the change in node-dat-archive/index.js:
 
 ```
       let dirOrStorage = localPath || ram;
@@ -59,7 +59,7 @@ I had to make some modifications to node-dat-archive to enable the use an instan
       Dat(dirOrStorage, options, async (err, dat) => {
 ```
 
-Bunsen needs support implementing DatArchive API. Here are some tips to get you going. 
+Bunsen needs support implementing DatArchive API. Basics are working, but could be better. Here are some tips to get you going. 
 
 For basic operations, implementing the DatArchive API is simple:
 
