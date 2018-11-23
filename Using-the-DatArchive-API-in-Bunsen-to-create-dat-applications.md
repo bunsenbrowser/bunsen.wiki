@@ -4,7 +4,7 @@ Support for the DatArchive API is being rolled out in Bunsen. Bunsen exposes a R
 
 The [bunsen-datArchive-test](https://github.com/bunsenbrowser/bunsen-datArchive-test) dat archive, also available at [dat://bunsen-play.hashbase.io](dat://bunsen-play.hashbase.io) demonstrates how to use Bunsen's DatArchive support. 
 
-In your application, link to the DatArchive class, [datArchive.js](https://github.com/bunsenbrowser/bunsen-datArchive-test/blob/master/assets/js/datArchive.js), which implements the REST calls to the node server running on the device. Tis will then provide an instance of DatArchive you may summon.
+In your application, link to the DatArchive class, [datArchive.js](https://github.com/bunsenbrowser/bunsen-datArchive-test/blob/master/assets/js/datArchive.js), which implements the REST calls to the node server running on the device. This will then provide an instance of DatArchive you may summon.
 
 ### Create a DatArchive
 
@@ -48,7 +48,19 @@ async function readFile() {
 ```
 ## Implementing DatArchive API calls in node
 
-Bunsen needs support implementing DatArchive API. Here are some tips:
+I had to make some modifications to node-dat-archive to enable the use an instance of dat-storage configured to point to the special_keys directory. I'll fork it soon; in the . meanwhile, here is the change in node-dat-archive/index.js:
+
+```
+      let dirOrStorage = localPath || ram;
+      if (typeof options.hd !== 'undefined') {
+          dirOrStorage = options.hd
+          console.log("dirOrStorage is hyperdrive.")
+      }
+//      Dat(localPath || ram, options, async (err, dat) => {
+      Dat(dirOrStorage, options, async (err, dat) => {
+```
+
+Bunsen needs support implementing DatArchive API. Here are some tips to get you going. 
 
 For basic operations, implementing the DatArchive API is simple:
 
