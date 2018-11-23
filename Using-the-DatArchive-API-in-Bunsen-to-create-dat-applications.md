@@ -4,7 +4,51 @@ Support for the DatArchive API is being rolled out in Bunsen. Bunsen exposes a R
 
 The [bunsen-datArchive-test](https://github.com/bunsenbrowser/bunsen-datArchive-test) dat archive, also available at [dat://bunsen-play.hashbase.io](dat://bunsen-play.hashbase.io) demonstrates how to use Bunsen's DatArchive support. 
 
+In your application, link to the DatArchive class, [datArchive.js](https://github.com/bunsenbrowser/bunsen-datArchive-test/blob/master/assets/js/datArchive.js), which implements the REST calls to the node server running on the device. Tis will then provide an instance of DatArchive you may summon.
+
+### Create a DatArchive
+
+DatArchive.create({
+        title: 'Bunsen Test ',
+        description: 'Testing Bunsen support of DatArchive API.'
+    })
+
+```
+async function create() {
+    Test.archive = await DatArchive.create({
+        title: 'Bunsen Test ',
+        description: 'Testing Bunsen support of DatArchive API.'
+    })
+    console.log("create returned" + JSON.stringify(Test.archive))
+    document.querySelector("#createDocumentResponse").innerHTML = JSON.stringify(Test.archive)
+}
+```
+
+### Read a file
+
+archive.readFile(url, filename)
+
+```
+async function readFile() {
+    if (typeof Test.archive.readFile === "function") {
+        // let url = Test.archive.url + "/dat.json"
+        let url = Test.archive.url
+        let filename = "/dat.json"
+        try {
+            let readFile = await Test.archive.readFile(url, filename)
+            console.log("readFile returned" + JSON.stringify(readFile))
+            document.querySelector("#readFileResponse").innerHTML = JSON.stringify(readFile)
+        } catch (e) {
+            console.log("Error reading " + url + " error: " + JSON.stringify(e))
+        }
+    } else {
+        alert("Create the document first pleeeze.")
+    }
+}
+```
 ## Implementing DatArchive API calls in node
+
+Bunsen needs support implementing DatArchive API. Here are some tips:
 
 For basic operations, implementing the DatArchive API is simple:
 
