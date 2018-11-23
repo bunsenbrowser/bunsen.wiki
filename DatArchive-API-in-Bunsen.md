@@ -1,0 +1,71 @@
+Support for the DatArchive API is being rolled out in Bunsen. Bunsen exposes a REST API via its node application (nodejs-project/index.js) that calls the DatArchive API. 
+
+## Using DatArchive API in bunsen
+
+The [bunsen-datArchive-test](https://github.com/bunsenbrowser/bunsen-datArchive-test) dat archive, also available at [dat://bunsen-play.hashbase.io](dat://bunsen-play.hashbase.io) demonstrates how to use Bunsen's DatArchive support. 
+
+## Implementing DatArchive API calls in node
+
+For basic operations, implementing the DatArchive API is simple:
+
+```
+app.post('/readFile', async function (request, response) {
+    console.log("read a DatArchive")
+    var filename = request.body.filename;
+    var url = request.body.url;
+    var datName = url.replace('dat://','')
+    var localPath = dir + '/' + datName
+    console.log("loading into DatArchive " + localPath)
+    var datOptions = {latest: true}
+    var netOptions = null;
+    let data = {localPath, datOptions, netOptions}
+    var archive = await DatArchive.load(data)
+    console.log("now reading the file " + filename)
+    var manifest = JSON.parse(await archive.readFile(filename))
+    response.send(JSON.stringify(manifest))
+});
+```
+
+To create data in DatArchive, you must have permissions. Normally DatArchive saves secret_keys at ~/.dat; however, this is not possible in Android; therefore, you must save them in a writable space on the Android filesystem. Currently, these keys are being stored in nodejs-project/secret_keys; ideally we can save them in the Android Keystore system using something like[cordova-plugin-secure-key-store](https://www.npmjs.com/package/cordova-plugin-secure-key-store).
+
+Note in the following code how a storage instance is created `var store = storage(localPath, {secretDir: secretKeysRoot});` with the secretDir key:
+
+```
+app.post('/create', async function (request, response) {
+    console.log("Creating a datArchive")
+    var title = request.body.title;
+    var description = request.body.description;
+    var type = request.body.type;
+    var author = request.body.author;
+    var uuid = uuidv4();
+    var localPath = datGatewayRoot + '/' + uuid;
+    var store = storage(localPath, {secretDir: secretKeysRoot});
+    var datOptions = {latest: true, hd: store}
+    var netOptions = null;
+    let data = {localPath, datOptions, netOptions, title, description, type, author}
+    try {
+        var archive = await DatArchive.create(data)
+    } catch (e) {
+        console.log("Error: " + e);
+        var stack = new Error().stack
+        console.log( stack )
+        response.status(400).send({ statusText: e.toString() });
+    }
+    let url = archive.url
+    data.url = url
+    const newDir = url.replace('dat://','')
+    const newPath = datGatewayRoot + '/' + newDir;
+    // await sleep(1000)
+    fs.rename(localPath, newPath, (err) => {
+        if (err)  {
+            // throw err;
+            var stack = new Error().stack
+            console.log( stack )
+        }
+        console.log('Rename complete!' + localPath + " to " + newPath);
+    });
+    data.localPath = newPath
+    response.send(JSON.stringify(data))
+});
+```
+
