@@ -54,7 +54,6 @@ I had to make some modifications to node-dat-archive to enable the use an instan
       let dirOrStorage = localPath || ram;
       if (typeof options.hd !== 'undefined') {
           dirOrStorage = options.hd
-          console.log("dirOrStorage is hyperdrive.")
       }
 //      Dat(localPath || ram, options, async (err, dat) => {
       Dat(dirOrStorage, options, async (err, dat) => {
